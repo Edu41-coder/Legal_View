@@ -1,0 +1,4 @@
+# El proyecto esta dentro de htdocs: sin esto, Apache serviria .env,
+# el volcado SQL, vendor/, etc. Solo public/ debe ser accesible
+# (public/.htaccess, en la Etapa 1, debe incluir "Require all granted").
+Require all denied

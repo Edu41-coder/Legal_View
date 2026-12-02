@@ -1,0 +1,11 @@
+.env
+.env.*
+/vendor
+/node_modules
+/.tools
+/composer-setup.php
+*.log
+/public/assets/css/*.css.map
+/public/assets/js/*.js.map
+/storage/documents/*
+/users.txt

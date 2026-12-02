@@ -1,0 +1,31 @@
+Plan de acción propuesto (borrador, a validar)
+Etapa 0 — Seguridad y entorno
+Rotar la API key expuesta.
+Configurar .env + .gitignore + carga de variables de entorno.
+Etapa 1 — Esqueleto MVC
+Crear estructura de carpetas (app/, config/, public/).
+Implementar Core: Autoloader, Router, Request, Response, Database (PDO), Controller base, Model base.
+.htaccess + index.php como punto de entrada único.
+Etapa 2 — Autenticación y roles
+Tablas users y roles en BD.
+AuthController (login/logout/registro si aplica).
+Middleware de autorización (admin vs investigador).
+Security.php (hash de passwords, CSRF, sanitización).
+Etapa 3 — Panel de administración
+AdminController: CRUD de usuarios.
+Vistas admin con Bootstrap + datatables (paginación).
+Etapa 4 — Dashboard e interfaz base
+Layout principal (main.php), navbar, breadcrumb, flash messages.
+HomeController con dashboard.php.
+Etapa 5 — Integración con Claude (chat box)
+Servicio PHP que llama a la API de Anthropic.
+Interfaz de chat en frontend (JS + fetch/AJAX).
+Manejo de respuestas y errores de la API.
+Etapa 6 — Búsqueda y gestión de documentos
+Modelo para favoritos (guardar URLs).
+Modelo para documentos personales (crear/editar/transformar contenido web → documento).
+Vistas para listar, buscar y gestionar documentos del usuario.
+Etapa 7 — Pulido y despliegue
+Responsive final con Bootstrap.
+Pruebas manuales de flujos críticos (login, CRUD, chat, documentos).
+Revisión de seguridad (inyección SQL, XSS, CSRF).

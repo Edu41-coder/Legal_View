@@ -1,0 +1,88 @@
+/* Estilos propios de Legal View */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.counter {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.chat-messages {
+    height: 60vh;
+    overflow-y: auto;
+}
+
+.chat-threads {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.chat-message {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.chat-user {
+    margin-left: 15%;
+    background: #cfe2ff;
+    white-space: pre-wrap;
+}
+
+.chat-assistant {
+    background: #f1f3f5;
+}
+
+.chat-assistant table {
+    display: block;
+    overflow-x: auto;
+}
+
+.chat-assistant td,
+.chat-assistant th {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #ced4da;
+}
+
+@media (max-width: 991.98px) {
+    .chat-threads {
+        max-height: 9rem;
+    }
+}
+
+.chat-action {
+    --bs-btn-padding-y: 0;
+    --bs-btn-padding-x: 0.35rem;
+    --bs-btn-font-size: 0.75rem;
+    margin-left: 0.25rem;
+}
+
+.document-body {
+    overflow-wrap: anywhere;
+}
+
+.document-body table {
+    display: block;
+    overflow-x: auto;
+}
+
+.document-body td,
+.document-body th {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #ced4da;
+}
+
+/* Las tablas con desplazamiento propio no parten las palabras. */
+.table-responsive {
+    overflow-wrap: normal;
+}
