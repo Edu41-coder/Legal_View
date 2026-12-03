@@ -119,6 +119,7 @@ $current = $folderId === null ? '' : (string) $folderId;
                             · <?= View::e(View::date($document['updated_at'])) ?><?= $search !== '' ? ' · en /' . View::e(Folder::pathName($folders, $document['folder_id'])) : '' ?>
                         </div>
                     </div>
+                    <?= View::partial('partials/print-button', ['document' => $document, 'url' => "$base/open", 'class' => 'btn-sm btn-light']) ?>
                     <div class="dropdown">
                         <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Acciones de <?= View::e($document['name']) ?>"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
                         <ul class="dropdown-menu dropdown-menu-end">

@@ -35,6 +35,7 @@ use App\Services\DocumentExporter;
                 <?php foreach (DocumentExporter::formats($document) as $format): ?>
                     <a class="btn btn-sm btn-outline-secondary" href="<?= View::e(View::url("$base/download/$format")) ?>"><?= strtoupper($format) ?></a>
                 <?php endforeach; ?>
+                <?= View::partial('partials/print-button', ['document' => $document, 'url' => "$base/open", 'class' => 'btn-sm btn-outline-secondary']) ?>
                 <?php if ((int) $document['user_id'] === $userId): ?>
                     <a class="btn btn-sm btn-outline-primary" href="<?= View::e(View::url("$base/edit")) ?>">Editar</a>
                     <a class="btn btn-sm btn-outline-danger" href="<?= View::e(View::url("$base/delete")) ?>">Borrar</a>

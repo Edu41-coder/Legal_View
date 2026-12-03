@@ -84,6 +84,9 @@
         sessionStorage.removeItem('uploaded');
         const done = JSON.parse(previous);
         showSuccess(done.saved, done.folder);
+        setTimeout(function () {
+            if (status.classList.contains('alert-success')) status.className = 'alert d-none';
+        }, 5000);
     }
     window.addEventListener('beforeunload', function (event) {
         if (uploading) event.preventDefault();

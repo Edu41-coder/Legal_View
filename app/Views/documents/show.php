@@ -13,6 +13,7 @@ $source = (string) $document['source_url'];
         <?php foreach (DocumentExporter::formats($document) as $format): ?>
             <a class="btn btn-outline-secondary" href="<?= View::e(View::url("$base/download/$format")) ?>">Descargar <?= strtoupper($format) ?></a>
         <?php endforeach; ?>
+        <?= View::partial('partials/print-button', ['document' => $document, 'url' => "$base/open", 'class' => 'btn-outline-secondary']) ?>
         <?php if ($isOwner): ?>
             <a class="btn btn-primary" href="<?= View::e(View::url("$base/edit")) ?>">Editar</a>
         <?php endif; ?>

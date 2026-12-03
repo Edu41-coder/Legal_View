@@ -104,8 +104,8 @@ main {
 }
 
 .navbar-title img {
-    width: 100%;
-    max-width: 470px;
+    width: 75%;
+    max-width: 352px;
     height: auto;
 }
 
@@ -170,4 +170,14 @@ main {
     color: #fff;
     transform: translateX(-50%);
     pointer-events: none;
+}
+
+/* Fuera de la vista; con display:none no se podria imprimir. */
+.print-frame {
+    position: fixed;
+    top: -10000px;
+    left: 0;
+    width: 800px;
+    height: 600px;
+    border: 0;
 }

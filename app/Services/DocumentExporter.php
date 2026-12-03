@@ -19,6 +19,9 @@ final class DocumentExporter
         'txt' => 'text/plain; charset=utf-8',
     ];
 
+    /** Un PDF de un texto mas grande tardaria demasiado. */
+    private const MAX_PRINT_TEXT = 300_000;
+
     /** @param array<string, mixed> $document */
     public static function export(array $document, string $format): string
     {
@@ -89,6 +92,36 @@ final class DocumentExporter
     public static function formats(array $document): array
     {
         return Document::isEditable($document) ? array_keys(self::FORMATS) : [$document['file_format']];
+    }
+
+    /**
+     * Se puede abrir (e imprimir) en el navegador.
+     *
+     * @param array<string, mixed> $document
+     */
+    public static function isPrintable(array $document): bool
+    {
+        return Document::isEditable($document)
+            || in_array($document['file_format'], UploadedFile::VIEWABLE, true)
+            || (in_array($document['file_format'], ['txt', 'csv'], true) && $document['file_size'] <= self::MAX_PRINT_TEXT);
+    }
+
+    /**
+     * PDF de un texto subido.
+     *
+     * @param array<string, mixed> $document
+     */
+    public static function textToPdf(array $document): string
+    {
+        $text = DocumentStorage::read($document['file_path']);
+        if (str_starts_with($text, "\xFF\xFE") || str_starts_with($text, "\xFE\xFF")) {
+            $text = mb_convert_encoding($text, 'UTF-8', 'UTF-16');
+        } elseif (!mb_check_encoding($text, 'UTF-8')) {
+            $text = mb_convert_encoding($text, 'UTF-8', 'Windows-1252');
+        }
+        $text = mb_scrub((string) preg_replace('/\A\xEF\xBB\xBF/', '', $text), 'UTF-8');
+
+        return PdfExporter::render((string) $document['name'], nl2br(View::e($text)), null);
     }
 
     /** Nombre de archivo seguro, sin extension. */

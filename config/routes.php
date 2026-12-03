@@ -60,6 +60,7 @@ return static function (Router $router): void {
     $router->get('/admin/users/{id}/documents', [AdminController::class, 'userDocuments'], Router::ADMIN);
     $router->get('/admin/users/{id}/documents/download-all', [AdminController::class, 'downloadAllDocuments'], Router::ADMIN);
     $router->get('/admin/users/{id}/documents/{document}/download/{format}', [AdminController::class, 'downloadDocument'], Router::ADMIN);
+    $router->get('/admin/users/{id}/documents/{document}/open', [AdminController::class, 'openDocumentOf'], Router::ADMIN);
     $router->get('/admin/users/{id}/edit', [AdminController::class, 'editUser'], Router::ADMIN);
     $router->post('/admin/users/{id}', [AdminController::class, 'updateUser'], Router::ADMIN);
     $router->post('/admin/users/{id}/status', [AdminController::class, 'changeStatus'], Router::ADMIN);

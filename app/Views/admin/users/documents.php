@@ -29,6 +29,7 @@ $base = 'admin/users/' . $user['id'] . '/documents';
                     <a class="btn btn-sm btn-outline-secondary"
                        href="<?= View::e(View::url($base . '/' . $document['id'] . "/download/$format")) ?>"><?= strtoupper($format) ?></a>
                 <?php endforeach; ?>
+                <?= View::partial('partials/print-button', ['document' => $document, 'url' => $base . '/' . $document['id'] . '/open', 'class' => 'btn-sm btn-outline-secondary']) ?>
             </div>
         </div>
     <?php endforeach; ?>

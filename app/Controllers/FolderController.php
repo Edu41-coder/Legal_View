@@ -84,7 +84,7 @@ final class FolderController extends Controller
     {
         try {
             $work();
-            Flash::success($success, 5);
+            Flash::success($success);
         } catch (DocumentException $e) {
             Flash::error($e->getMessage());
         }

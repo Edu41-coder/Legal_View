@@ -166,6 +166,7 @@ final class AdminController extends Controller
             'title' => 'Documentos de ' . $user['name'],
             'active' => 'users',
             'breadcrumb' => ['Inicio' => '/', 'Usuarios' => '/admin/users', 'Documentos' => null],
+            'scripts' => ['print.js'],
             'user' => $user,
             'documents' => Document::allOf((int) $user['id']),
             'folders' => Folder::allOf((int) $user['id']),
@@ -174,13 +175,12 @@ final class AdminController extends Controller
 
     public function downloadDocument(Request $request, string $id, string $documentId, string $format): Response
     {
-        $user = $this->findOrFail($id);
-        $document = ctype_digit($documentId) ? Document::findOwned((int) $documentId, (int) $user['id']) : null;
-        if ($document === null) {
-            throw new HttpException(404, 'Documento no encontrado');
-        }
+        return $this->sendDocument($this->findDocumentOrFail($id, $documentId), $format);
+    }
 
-        return $this->sendDocument($document, $format);
+    public function openDocumentOf(Request $request, string $id, string $documentId): Response
+    {
+        return $this->openDocument($this->findDocumentOrFail($id, $documentId));
     }
 
     public function downloadAllDocuments(Request $request, string $id): Response
@@ -197,6 +197,15 @@ final class AdminController extends Controller
             'application/zip',
             'documentos-' . DocumentExporter::fileName($user['name']) . '-' . date('Y-m-d') . '.zip'
         );
+    }
+
+    /** @return array<string, mixed> */
+    private function findDocumentOrFail(string $id, string $documentId): array
+    {
+        $user = $this->findOrFail($id);
+        $document = ctype_digit($documentId) ? Document::findOwned((int) $documentId, (int) $user['id']) : null;
+
+        return $document ?? throw new HttpException(404, 'Documento no encontrado');
     }
 
     /** @return array<string, mixed> */

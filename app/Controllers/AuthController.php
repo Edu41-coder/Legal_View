@@ -30,8 +30,7 @@ final class AuthController extends Controller
         }
 
         Flash::success(
-            'Bienvenid@, ' . Auth::user()['name'] . "\na Legal View, el asistente jurídico con IA para el derecho boliviano.",
-            7
+            'Bienvenid@, ' . Auth::user()['name'] . "\na Legal View, el asistente jurídico con IA para el derecho boliviano."
         );
 
         return $this->redirect('/');
@@ -40,7 +39,7 @@ final class AuthController extends Controller
     public function logout(Request $request): Response
     {
         Auth::logout();
-        Flash::success('Has cerrado la sesión.', 5);
+        Flash::success('Has cerrado la sesión.');
 
         return $this->redirect('/login');
     }

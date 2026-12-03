@@ -14,6 +14,35 @@ use App\Services\UploadedFile;
 /** Descarga de documentos, comun a los usuarios y al administrador. */
 trait SendsDocuments
 {
+    /**
+     * Abre el documento en el navegador; los textos, como PDF.
+     *
+     * @param array<string, mixed> $document
+     */
+    private function openDocument(array $document): Response
+    {
+        if (!DocumentExporter::isPrintable($document)) {
+            throw new HttpException(404, 'Este documento no se puede abrir en el navegador');
+        }
+        $format = $document['file_format'];
+        $fileName = DocumentExporter::fileName($document['name']);
+        if (in_array($format, UploadedFile::VIEWABLE, true)) {
+            return $this->file(
+                DocumentStorage::file($document['file_path']),
+                UploadedFile::TYPES[$format][0],
+                "$fileName.$format",
+                'inline'
+            );
+        }
+        $pdf = Document::isEditable($document)
+            ? DocumentExporter::export($document, 'pdf') : DocumentExporter::textToPdf($document);
+
+        return new Response($pdf, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . $fileName . '.pdf"',
+        ]);
+    }
+
     /** @param array<string, mixed> $document */
     private function sendDocument(array $document, string $format): Response
     {

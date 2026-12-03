@@ -48,7 +48,7 @@ final class DocumentController extends Controller
             'title' => 'Mis documentos',
             'active' => 'documents',
             'breadcrumb' => ['Inicio' => '/', 'Mis documentos' => null],
-            'scripts' => ['explorer.js'],
+            'scripts' => ['explorer.js', 'print.js'],
             'folderId' => $searching ? null : $folderId,
             'folders' => $folders,
             'tree' => Folder::tree($folders),
@@ -85,27 +85,16 @@ final class DocumentController extends Controller
         }
         array_map(Flash::error(...), $errors);
         if ($saved > 0) {
-            Flash::success("Archivos subidos: $saved.", 5);
+            Flash::success("Archivos subidos: $saved.");
         }
 
         return $this->redirect('/documents' . ($folderId === null ? '' : "?folder=$folderId"));
     }
 
-    /** Abre en el navegador un PDF o una imagen subidos. */
+    /** Abre el documento en el navegador, p. ej. para imprimirlo. */
     public function open(Request $request, string $id): Response
     {
-        $document = $this->findVisibleOrFail($id);
-        $format = $document['file_format'];
-        if (!in_array($format, UploadedFile::VIEWABLE, true)) {
-            throw new HttpException(404, 'Este documento no se puede abrir en el navegador');
-        }
-
-        return $this->file(
-            DocumentStorage::file($document['file_path']),
-            UploadedFile::TYPES[$format][0],
-            DocumentExporter::fileName($document['name']) . ".$format",
-            'inline'
-        );
+        return $this->openDocument($this->findVisibleOrFail($id));
     }
 
     public function publicIndex(Request $request): Response
@@ -126,6 +115,7 @@ final class DocumentController extends Controller
             'title' => $document['name'],
             'active' => 'documents',
             'breadcrumb' => ['Inicio' => '/', 'Documentos' => '/documents', $document['name'] => null],
+            'scripts' => ['print.js'],
             'document' => $document,
             'isOwner' => (int) $document['user_id'] === (int) Auth::user()['id'],
             // Se limpia tambien al mostrar, por si el archivo cambio por otra via.
@@ -345,6 +335,7 @@ final class DocumentController extends Controller
             'title' => $title,
             'active' => 'documents',
             'breadcrumb' => ['Inicio' => '/', $title => null],
+            'scripts' => ['print.js'],
             'path' => $path, 'documents' => $documents,
             'userId' => (int) Auth::user()['id'],
             'search' => $search, 'total' => $total, 'page' => $page, 'pages' => $pages,
