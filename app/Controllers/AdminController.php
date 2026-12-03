@@ -11,6 +11,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Security;
 use App\Models\Document;
+use App\Models\Folder;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\DocumentExporter;
@@ -21,6 +22,8 @@ use SensitiveParameter;
 /** Gestion de los investigadores. Las cuentas de administrador no se tocan desde aqui. */
 final class AdminController extends Controller
 {
+    use SendsDocuments;
+
     private const PER_PAGE = [10, 25, 50];
     private const DUPLICATE_KEY = 1062;
 
@@ -165,6 +168,7 @@ final class AdminController extends Controller
             'breadcrumb' => ['Inicio' => '/', 'Usuarios' => '/admin/users', 'Documentos' => null],
             'user' => $user,
             'documents' => Document::allOf((int) $user['id']),
+            'folders' => Folder::allOf((int) $user['id']),
         ]);
     }
 
@@ -172,15 +176,11 @@ final class AdminController extends Controller
     {
         $user = $this->findOrFail($id);
         $document = ctype_digit($documentId) ? Document::findOwned((int) $documentId, (int) $user['id']) : null;
-        if ($document === null || !isset(DocumentExporter::FORMATS[$format])) {
+        if ($document === null) {
             throw new HttpException(404, 'Documento no encontrado');
         }
 
-        return $this->attachment(
-            DocumentExporter::export($document, $format),
-            DocumentExporter::FORMATS[$format],
-            DocumentExporter::fileName($document['name']) . ".$format"
-        );
+        return $this->sendDocument($document, $format);
     }
 
     public function downloadAllDocuments(Request $request, string $id): Response
@@ -192,8 +192,8 @@ final class AdminController extends Controller
             return $this->redirect('/admin/users');
         }
 
-        return $this->attachment(
-            DocumentExporter::zip($documents),
+        return $this->file(
+            DocumentExporter::zip($documents, Folder::allOf((int) $user['id'])),
             'application/zip',
             'documentos-' . DocumentExporter::fileName($user['name']) . '-' . date('Y-m-d') . '.zip'
         );

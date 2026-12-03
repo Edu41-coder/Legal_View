@@ -10,7 +10,9 @@ final class Response
     public function __construct(
         public readonly string $body = '',
         public readonly int $status = 200,
-        public readonly array $headers = []
+        public readonly array $headers = [],
+        /** Archivo del disco que se envia en lugar de $body. */
+        public readonly ?string $file = null
     ) {
     }
 
@@ -41,6 +43,16 @@ final class Response
         foreach ($headers as $name => $value) {
             header("$name: $value");
         }
-        echo $this->body;
+        if ($this->file === null) {
+            echo $this->body;
+            return;
+        }
+        // Libera la sesion y los buferes: el archivo se envia por partes, sin cargarlo en memoria.
+        session_write_close();
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        header('Content-Length: ' . filesize($this->file));
+        readfile($this->file);
     }
 }

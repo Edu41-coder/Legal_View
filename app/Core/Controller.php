@@ -34,6 +34,15 @@ abstract class Controller
         ]);
     }
 
+    /** @param string $disposition attachment (descargar) o inline (abrir en el navegador) */
+    protected function file(string $file, string $type, string $fileName, string $disposition = 'attachment'): Response
+    {
+        return new Response('', 200, [
+            'Content-Type' => $type,
+            'Content-Disposition' => $disposition . '; filename="' . $fileName . '"',
+        ], $file);
+    }
+
     protected function redirect(string $path): Response
     {
         return Response::redirect($path);

@@ -42,7 +42,9 @@ $user = Auth::user();
                 </form>
             </div>
         <?php else: ?>
-            <span class="navbar-title" aria-hidden="true"><?= View::partial('partials/scales-icon') ?>Legal View<?= View::partial('partials/scales-icon') ?></span>
+            <div class="navbar-title">
+                <img src="<?= View::e(View::asset('img/titulo.png')) ?>" alt="" width="1000" height="153">
+            </div>
         <?php endif; ?>
     </div>
 </nav>

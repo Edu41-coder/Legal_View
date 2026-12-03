@@ -58,11 +58,13 @@ CREATE TABLE `chat_threads` (
 CREATE TABLE `documents` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
+  `folder_id` int(11) DEFAULT NULL,
   `name` varchar(255) NOT NULL,
   `description` text DEFAULT NULL,
   `source_url` varchar(2048) DEFAULT NULL,
-  `file_format` enum('txt','html','pdf') NOT NULL DEFAULT 'txt',
+  `file_format` varchar(10) NOT NULL DEFAULT 'html',
   `file_path` varchar(500) NOT NULL,
+  `file_size` int(11) NOT NULL DEFAULT 0,
   `visibility` enum('private','public') NOT NULL DEFAULT 'private',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
@@ -80,6 +82,20 @@ CREATE TABLE `favorites` (
   `title` varchar(255) NOT NULL,
   `url` varchar(2048) NOT NULL,
   `description` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `folders`
+--
+
+CREATE TABLE `folders` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `name` varchar(100) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -146,6 +162,7 @@ ALTER TABLE `chat_threads`
 ALTER TABLE `documents`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_documents_user` (`user_id`),
+  ADD KEY `idx_documents_folder` (`folder_id`),
   ADD KEY `idx_documents_visibility` (`visibility`);
 
 --
@@ -154,6 +171,14 @@ ALTER TABLE `documents`
 ALTER TABLE `favorites`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_favorites_user` (`user_id`);
+
+--
+-- Indices de la tabla `folders`
+--
+ALTER TABLE `folders`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_folders_user` (`user_id`),
+  ADD KEY `idx_folders_parent` (`parent_id`);
 
 --
 -- Indices de la tabla `roles`
@@ -199,6 +224,12 @@ ALTER TABLE `favorites`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT de la tabla `folders`
+--
+ALTER TABLE `folders`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `roles`
 --
 ALTER TABLE `roles`
@@ -227,10 +258,18 @@ ALTER TABLE `chat_threads`
   ADD CONSTRAINT `chat_threads_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
+-- Filtros para la tabla `folders`
+--
+ALTER TABLE `folders`
+  ADD CONSTRAINT `folders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `folders_ibfk_2` FOREIGN KEY (`parent_id`) REFERENCES `folders` (`id`) ON DELETE CASCADE;
+
+--
 -- Filtros para la tabla `documents`
 --
 ALTER TABLE `documents`
-  ADD CONSTRAINT `documents_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `documents_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `documents_ibfk_2` FOREIGN KEY (`folder_id`) REFERENCES `folders` (`id`) ON DELETE SET NULL;
 
 --
 -- Filtros para la tabla `favorites`

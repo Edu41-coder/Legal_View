@@ -11,6 +11,7 @@ $feedback = static fn (string $f): string => isset($errors[$f])
 <h1 class="h3 mb-3"><?= View::e($title) ?></h1>
 <form method="post" action="<?= View::e(View::url($action)) ?>">
     <?= Security::csrfField() ?>
+    <input type="hidden" name="folder" value="<?= View::e($values['folder_id']) ?>">
     <div class="row">
         <div class="col-12 col-md-8 mb-3">
             <label class="form-label" for="name">Nombre</label>
@@ -33,11 +34,13 @@ $feedback = static fn (string $f): string => isset($errors[$f])
         <input class="form-control<?= $invalid('description') ?>" id="description" name="description" maxlength="2000" value="<?= View::e($values['description']) ?>">
         <?= $feedback('description') ?>
     </div>
-    <div class="mb-3">
-        <label class="form-label" for="content">Contenido</label>
-        <textarea class="form-control" id="content" name="content" rows="18" data-document-editor><?= View::e($html) ?></textarea>
-        <?= $feedback('content') ?>
-    </div>
+    <?php if ($hasText): ?>
+        <div class="mb-3">
+            <label class="form-label" for="content">Contenido</label>
+            <textarea class="form-control" id="content" name="content" rows="18" data-document-editor><?= View::e($html) ?></textarea>
+            <?= $feedback('content') ?>
+        </div>
+    <?php endif; ?>
     <button class="btn btn-primary" type="submit">Guardar</button>
-    <a class="btn btn-link" href="<?= View::e(View::url('documents')) ?>">Cancelar</a>
+    <a class="btn btn-link" href="<?= View::e(View::url('documents') . ($values['folder_id'] === null ? '' : '?folder=' . $values['folder_id'])) ?>">Cancelar</a>
 </form>

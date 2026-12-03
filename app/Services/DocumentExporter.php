@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Core\View;
+use App\Models\Document;
+use App\Models\Folder;
 use RuntimeException;
 use ZipArchive;
 
@@ -32,36 +34,61 @@ final class DocumentExporter
     }
 
     /**
-     * ZIP con los documentos en HTML (se abren en el navegador y en Word).
+     * ZIP con las carpetas del usuario. Los documentos escritos van en HTML (se
+     * abren en el navegador y en Word) y los subidos, en su formato original.
      *
      * @param list<array<string, mixed>> $documents
+     * @param array<int, array<string, mixed>> $folders Todas las carpetas del usuario.
+     * @param int|null $root Carpeta desde la que empiezan las rutas del ZIP.
+     * @return string Archivo temporal; se borra solo al terminar la peticion.
      */
-    public static function zip(array $documents): string
+    public static function zip(array $documents, array $folders, ?int $root = null): string
     {
         $file = tempnam(sys_get_temp_dir(), 'lv');
         if ($file === false) {
             throw new RuntimeException('No se pudo crear el archivo temporal');
         }
-        try {
-            $zip = new ZipArchive();
-            if ($zip->open($file, ZipArchive::OVERWRITE) !== true) {
-                throw new RuntimeException('No se pudo crear el ZIP');
-            }
-            foreach ($documents as $document) {
-                // El id evita que dos documentos con el mismo nombre se pisen.
-                $entry = self::fileName($document['name']) . '-' . $document['id'] . '.html';
-                if (!$zip->addFromString($entry, self::export($document, 'html'))) {
-                    throw new RuntimeException("No se pudo anadir $entry al ZIP");
-                }
-            }
-            if (!$zip->close()) {
-                throw new RuntimeException('No se pudo terminar el ZIP');
-            }
-
-            return (string) file_get_contents($file);
-        } finally {
-            @unlink($file);
+        register_shutdown_function(static fn () => @unlink($file));
+        $zip = new ZipArchive();
+        if ($zip->open($file, ZipArchive::OVERWRITE) !== true) {
+            throw new RuntimeException('No se pudo crear el ZIP');
         }
+        $start = count(Folder::path($folders, $root));
+        $prefix = static fn (?int $id): string => implode('', array_map(
+            static fn (array $f): string => $f['name'] . '/',
+            array_slice(Folder::path($folders, $id), $start)
+        ));
+        // Tambien las carpetas vacias.
+        foreach (Folder::tree($folders, $root) as $folder) {
+            $zip->addEmptyDir($prefix((int) $folder['id']), ZipArchive::FL_ENC_UTF_8);
+        }
+        foreach ($documents as $document) {
+            // El id evita que dos documentos con el mismo nombre se pisen.
+            $entry = $prefix($document['folder_id']) . self::fileName($document['name'])
+                . '-' . $document['id'] . '.' . $document['file_format'];
+            $added = Document::isEditable($document)
+                ? $zip->addFromString($entry, self::export($document, 'html'), ZipArchive::FL_ENC_UTF_8)
+                : $zip->addFile(DocumentStorage::file($document['file_path']), $entry, 0, 0, ZipArchive::FL_ENC_UTF_8);
+            if (!$added) {
+                throw new RuntimeException("No se pudo anadir $entry al ZIP");
+            }
+        }
+        if (!$zip->close()) {
+            throw new RuntimeException('No se pudo terminar el ZIP');
+        }
+
+        return $file;
+    }
+
+    /**
+     * Formatos en los que se puede descargar.
+     *
+     * @param array<string, mixed> $document
+     * @return list<string>
+     */
+    public static function formats(array $document): array
+    {
+        return Document::isEditable($document) ? array_keys(self::FORMATS) : [$document['file_format']];
     }
 
     /** Nombre de archivo seguro, sin extension. */

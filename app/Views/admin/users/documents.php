@@ -2,6 +2,7 @@
 
 use App\Core\View;
 use App\Models\Document;
+use App\Models\Folder;
 use App\Services\DocumentExporter;
 
 $base = 'admin/users/' . $user['id'] . '/documents';
@@ -22,9 +23,9 @@ $base = 'admin/users/' . $user['id'] . '/documents';
                 <?= View::e($document['name']) ?>
                 <span class="badge text-bg-<?= $document['visibility'] === 'public' ? 'info' : 'secondary' ?>"><?= View::e(Document::VISIBILITIES[$document['visibility']]) ?></span>
             </div>
-            <small class="text-body-secondary"><?= View::e(View::date($document['updated_at'])) ?></small>
+            <small class="text-body-secondary"><?= View::e(View::date($document['updated_at'])) ?> · <i class="bi bi-folder" aria-hidden="true"></i> /<?= View::e(Folder::pathName($folders, $document['folder_id'])) ?></small>
             <div class="d-flex flex-wrap gap-1 mt-2">
-                <?php foreach (DocumentExporter::FORMATS as $format => $type): ?>
+                <?php foreach (DocumentExporter::formats($document) as $format): ?>
                     <a class="btn btn-sm btn-outline-secondary"
                        href="<?= View::e(View::url($base . '/' . $document['id'] . "/download/$format")) ?>"><?= strtoupper($format) ?></a>
                 <?php endforeach; ?>

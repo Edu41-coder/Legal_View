@@ -7,6 +7,7 @@ use App\Controllers\AuthController;
 use App\Controllers\ChatController;
 use App\Controllers\DocumentController;
 use App\Controllers\FavoriteController;
+use App\Controllers\FolderController;
 use App\Controllers\HomeController;
 use App\Core\Router;
 
@@ -35,14 +36,22 @@ return static function (Router $router): void {
     $router->get('/documents/download-all', [DocumentController::class, 'downloadAll']);
     $router->get('/documents/new', [DocumentController::class, 'new']);
     $router->post('/documents', [DocumentController::class, 'create']);
+    $router->post('/documents/upload', [DocumentController::class, 'upload']);
+    $router->post('/documents/move', [FolderController::class, 'move']);
+    $router->post('/documents/delete', [FolderController::class, 'delete']);
     $router->post('/documents/import', [DocumentController::class, 'import']);
     $router->post('/documents/from-message', [DocumentController::class, 'fromMessage']);
     $router->get('/documents/{id}', [DocumentController::class, 'show']);
     $router->get('/documents/{id}/download/{format}', [DocumentController::class, 'download']);
+    $router->get('/documents/{id}/open', [DocumentController::class, 'open']);
     $router->get('/documents/{id}/edit', [DocumentController::class, 'edit']);
     $router->post('/documents/{id}', [DocumentController::class, 'update']);
     $router->get('/documents/{id}/delete', [DocumentController::class, 'confirmDelete']);
     $router->post('/documents/{id}/delete', [DocumentController::class, 'delete']);
+
+    $router->post('/folders', [FolderController::class, 'create']);
+    $router->post('/folders/{id}/rename', [FolderController::class, 'rename']);
+    $router->get('/folders/{id}/download', [FolderController::class, 'download']);
 
     $router->get('/admin', [AdminController::class, 'index'], Router::ADMIN);
     $router->get('/admin/users', [AdminController::class, 'users'], Router::ADMIN);
