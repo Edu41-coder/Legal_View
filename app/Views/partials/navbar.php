@@ -34,7 +34,7 @@ $user = Auth::user();
                     <?php endif; ?>
                 </ul>
                 <span class="navbar-text me-3"><?= View::e($user['name']) ?></span>
-                <form method="post" action="<?= View::e(View::url('logout')) ?>">
+                <form id="logout-form" method="post" action="<?= View::e(View::url('logout')) ?>">
                     <?= Security::csrfField() ?>
                     <button class="btn btn-outline-secondary btn-sm" type="submit">Salir</button>
                 </form>
@@ -42,3 +42,20 @@ $user = Auth::user();
         <?php endif; ?>
     </div>
 </nav>
+<?php if ($user !== null): ?>
+    <div class="modal fade" id="logout-modal" tabindex="-1" aria-labelledby="logout-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="logout-modal-title">Cerrar sesión</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">¿Seguro que quieres salir de Legal View?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" form="logout-form" data-logout-confirm>Salir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

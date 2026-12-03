@@ -29,13 +29,18 @@ final class AuthController extends Controller
             ], 422);
         }
 
+        Flash::success(
+            'Bienvenid@, ' . Auth::user()['name'] . "\na Legal View, el asistente jurídico con IA para el derecho boliviano.",
+            7
+        );
+
         return $this->redirect('/');
     }
 
     public function logout(Request $request): Response
     {
         Auth::logout();
-        Flash::success('Has cerrado la sesión.');
+        Flash::success('Has cerrado la sesión.', 5);
 
         return $this->redirect('/login');
     }

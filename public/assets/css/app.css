@@ -86,3 +86,8 @@ main {
 .table-responsive {
     overflow-wrap: normal;
 }
+
+/* Respeta los saltos de linea del mensaje. */
+.flash-message {
+    white-space: pre-line;
+}

@@ -12,10 +12,7 @@ $items = static fn (array $rows, string $text, string $date): array => array_map
     $rows
 );
 ?>
-<h1 class="h3">Hola, <?= View::e($user['name']) ?></h1>
-<p class="text-body-secondary">Asistente jurídico con IA para el derecho boliviano.</p>
-
-<h2 class="h5">Mi espacio</h2>
+<h1 class="h5">Mi espacio</h1>
 <?= View::partial('partials/counters', ['counters' => $counters]) ?>
 
 <?php if ($userCounters !== null): ?>

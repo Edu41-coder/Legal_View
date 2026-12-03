@@ -7,9 +7,10 @@ namespace App\Core;
 /** Mensajes que se muestran una sola vez, en la siguiente pagina. */
 final class Flash
 {
-    public static function success(string $message): void
+    /** Con $seconds, el mensaje desaparece solo pasado ese tiempo. */
+    public static function success(string $message, ?int $seconds = null): void
     {
-        $_SESSION['flash'][] = ['type' => 'success', 'message' => $message];
+        $_SESSION['flash'][] = ['type' => 'success', 'message' => $message, 'seconds' => $seconds];
     }
 
     public static function error(string $message): void
@@ -17,7 +18,7 @@ final class Flash
         $_SESSION['flash'][] = ['type' => 'danger', 'message' => $message];
     }
 
-    /** @return list<array{type: string, message: string}> */
+    /** @return list<array{type: string, message: string, seconds?: int|null}> */
     public static function pull(): array
     {
         $messages = $_SESSION['flash'] ?? [];

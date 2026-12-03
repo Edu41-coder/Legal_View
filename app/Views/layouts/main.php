@@ -18,9 +18,10 @@
     <?= $content ?>
 </main>
 <footer class="border-top py-3">
-    <div class="container small text-body-secondary">Legal View · Las respuestas de la IA pueden contener errores y no sustituyen a un abogado.</div>
+    <div class="container small text-body-secondary">Legal View · Copyright © 2026 · Todos los derechos reservados.</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= View::e(View::asset('js/app.js')) ?>"></script>
 <?php foreach ($externalScripts ?? [] as $script): ?>
     <script src="<?= View::e($script) ?>" referrerpolicy="origin"></script>
 <?php endforeach; ?>
