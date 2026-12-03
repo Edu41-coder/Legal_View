@@ -6,7 +6,7 @@ use App\Core\View;
 
 $user = Auth::user();
 ?>
-<nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
     <div class="container">
         <a class="navbar-brand" href="<?= View::e(View::url()) ?>">
             <img class="navbar-logo" src="<?= View::e(View::asset('img/logo.png')) ?>" alt="Legal View" width="222" height="192">
@@ -19,26 +19,26 @@ $user = Auth::user();
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link <?= $active === 'home' ? 'active' : '' ?>" href="<?= View::e(View::url()) ?>">Inicio</a>
+                        <a class="nav-link <?= $active === 'home' ? 'active' : '' ?>" href="<?= View::e(View::url()) ?>"><i class="bi bi-house-door" aria-hidden="true"></i> Inicio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $active === 'chat' ? 'active' : '' ?>" href="<?= View::e(View::url('chat')) ?>">Chat</a>
+                        <a class="nav-link <?= $active === 'chat' ? 'active' : '' ?>" href="<?= View::e(View::url('chat')) ?>"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat</a>
                     </li>
-                    <?php foreach (['favorites' => 'Favoritos', 'documents' => 'Documentos'] as $key => $label): ?>
+                    <?php foreach (['favorites' => ['star', 'Favoritos'], 'documents' => ['file-earmark-text', 'Documentos']] as $key => [$icon, $label]): ?>
                         <li class="nav-item">
-                            <a class="nav-link <?= $active === $key ? 'active' : '' ?>" href="<?= View::e(View::url($key)) ?>"><?= $label ?></a>
+                            <a class="nav-link <?= $active === $key ? 'active' : '' ?>" href="<?= View::e(View::url($key)) ?>"><i class="bi bi-<?= $icon ?>" aria-hidden="true"></i> <?= $label ?></a>
                         </li>
                     <?php endforeach; ?>
                     <?php if (Auth::isAdmin()): ?>
                         <li class="nav-item">
-                            <a class="nav-link <?= $active === 'users' ? 'active' : '' ?>" href="<?= View::e(View::url('admin/users')) ?>">Usuarios</a>
+                            <a class="nav-link <?= $active === 'users' ? 'active' : '' ?>" href="<?= View::e(View::url('admin/users')) ?>"><i class="bi bi-people" aria-hidden="true"></i> Usuarios</a>
                         </li>
                     <?php endif; ?>
                 </ul>
-                <span class="navbar-text me-3"><?= View::e($user['name']) ?></span>
+                <span class="navbar-text me-3"><i class="bi bi-person-circle" aria-hidden="true"></i> <?= View::e($user['name']) ?></span>
                 <form id="logout-form" method="post" action="<?= View::e(View::url('logout')) ?>">
                     <?= Security::csrfField() ?>
-                    <button class="btn btn-outline-secondary btn-sm" type="submit">Salir</button>
+                    <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Salir</button>
                 </form>
             </div>
         <?php else: ?>
