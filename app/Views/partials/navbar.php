@@ -8,7 +8,9 @@ $user = Auth::user();
 ?>
 <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
     <div class="container">
-        <a class="navbar-brand" href="<?= View::e(View::url()) ?>">Legal View</a>
+        <a class="navbar-brand" href="<?= View::e(View::url()) ?>">
+            <img class="navbar-logo" src="<?= View::e(View::asset('img/logo.png')) ?>" alt="Legal View" width="222" height="192">
+        </a>
         <?php if ($user !== null): ?>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                     aria-controls="menu" aria-expanded="false" aria-label="Mostrar menú">
@@ -39,6 +41,8 @@ $user = Auth::user();
                     <button class="btn btn-outline-secondary btn-sm" type="submit">Salir</button>
                 </form>
             </div>
+        <?php else: ?>
+            <span class="navbar-title" aria-hidden="true"><?= View::partial('partials/scales-icon') ?>Legal View<?= View::partial('partials/scales-icon') ?></span>
         <?php endif; ?>
     </div>
 </nav>

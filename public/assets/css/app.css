@@ -91,3 +91,25 @@ main {
 .flash-message {
     white-space: pre-line;
 }
+
+.navbar-logo {
+    width: auto;
+    height: 64px;
+}
+
+.navbar-title {
+    flex: 1;
+    text-align: center;
+    font-size: clamp(1.5rem, 7.5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #000;
+}
+
+.scales-icon {
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 0.25em;
+    vertical-align: -0.08em;
+}
